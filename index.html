@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>justbyhawi — Visual Creative</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #060608;
+  --surface: #0d0d12;
+  --surface2: #13131a;
+  --border: rgba(255,255,255,0.06);
+  --border2: rgba(255,255,255,0.12);
+  --purple: #7F77DD;
+  --purple-dim: rgba(127,119,221,0.15);
+  --purple-glow: rgba(127,119,221,0.08);
+  --teal: #1D9E75;
+  --coral: #D85A30;
+  --white: #F0EEF8;
+  --gray: #888;
+  --gray2: #555;
+  --text: #C8C6D8;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Syne', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Custom cursor */
+.cursor {
+  width: 8px; height: 8px;
+  background: var(--purple);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.1s;
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  width: 32px; height: 32px;
+  border: 1px solid rgba(127,119,221,0.5);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  transition: all 0.15s ease;
+}
+
+/* Noise overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.25rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: rgba(6,6,8,0.85);
+  backdrop-filter: blur(12px);
+}
+
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 0.1em;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.nav-logo span { color: var(--purple); }
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--white); }
+
+.nav-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--purple);
+  letter-spacing: 0.1em;
+  border: 1px solid var(--purple-dim);
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 3rem 5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 40%, rgba(127,119,221,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 20% 80%, rgba(29,158,117,0.04) 0%, transparent 60%);
+}
+
+.hero-lines {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hero-lines::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, rgba(127,119,221,0.15), transparent);
+  animation: scanline 6s linear infinite;
+}
+
+@keyframes scanline {
+  0% { opacity: 0; transform: translateX(-200px); }
+  50% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(200px); }
+}
+
+.chapter-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--purple);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: fadeUp 0.8s ease forwards;
+  opacity: 0;
+  animation-delay: 0.2s;
+}
+
+.chapter-tag::before {
+  content: '';
+  width: 24px; height: 1px;
+  background: var(--purple);
+}
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(5rem, 14vw, 13rem);
+  line-height: 0.88;
+  letter-spacing: 0.02em;
+  color: var(--white);
+  position: relative;
+  animation: fadeUp 0.8s ease forwards;
+  opacity: 0;
+  animation-delay: 0.4s;
+}
+
+.hero-title .accent { color: var(--purple); }
+.hero-title .outline {
+  -webkit-text-stroke: 1px rgba(240,238,248,0.2);
+  color: transparent;
+}
+
+.hero-sub {
+  margin-top: 2rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  animation: fadeUp 0.8s ease forwards;
+  opacity: 0;
+  animation-delay: 0.6s;
+}
+
+.hero-desc {
+  max-width: 380px;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--gray);
+}
+
+.hero-desc strong { color: var(--white); font-weight: 600; }
+
+.hero-stats {
+  display: flex;
+  gap: 2.5rem;
+}
+
+.stat { text-align: right; }
+.stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.2rem;
+  color: var(--white);
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+.stat-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--gray2);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  animation: fadeUp 1s ease forwards;
+  opacity: 0;
+  animation-delay: 1s;
+}
+
+.scroll-hint span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  color: var(--gray2);
+  text-transform: uppercase;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--purple), transparent);
+  animation: scrollPulse 2s ease infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.2); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* SECTIONS */
+section {
+  position: relative;
+  z-index: 2;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.section-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--purple);
+  letter-spacing: 0.1em;
+}
+
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.8rem;
+  letter-spacing: 0.05em;
+  color: var(--white);
+}
+
+.section-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border2);
+}
+
+/* ABOUT */
+.about {
+  padding: 8rem 3rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.about-left { }
+
+.about-text {
+  font-size: 1rem;
+  line-height: 1.9;
+  color: var(--gray);
+  margin-bottom: 1.5rem;
+}
+
+.about-text strong { color: var(--white); }
+
+.verse-block {
+  border-left: 2px solid var(--purple);
+  padding: 1rem 1.5rem;
+  margin-top: 2rem;
+  background: var(--purple-glow);
+}
+
+.verse-text {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.7;
+  margin-bottom: 4px;
+}
+
+.verse-ref {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--purple);
+  letter-spacing: 0.1em;
+}
+
+.about-right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skill-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.skill-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.skill-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--text);
+  text-transform: uppercase;
+}
+
+.skill-pct {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--purple);
+}
+
+.skill-bar {
+  height: 2px;
+  background: var(--surface2);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.skill-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--purple), var(--teal));
+  border-radius: 1px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.2s cubic-bezier(0.16,1,0.3,1);
+}
+
+.skill-fill.animate { transform: scaleX(1); }
+
+/* SERVICES */
+.services {
+  padding: 4rem 3rem 8rem;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  border: 1px solid var(--border);
+}
+
+.service-card {
+  padding: 2.5rem;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+
+.service-card:last-child { border-right: none; }
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 2px;
+  background: linear-gradient(90deg, var(--purple), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.service-card:hover::before { transform: scaleX(1); }
+.service-card:hover { background: var(--surface2); }
+
+.service-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3rem;
+  color: var(--border2);
+  line-height: 1;
+  margin-bottom: 1.5rem;
+  transition: color 0.3s;
+}
+
+.service-card:hover .service-num { color: var(--purple-dim); }
+
+.service-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 0.05em;
+  color: var(--white);
+  margin-bottom: 0.75rem;
+}
+
+.service-desc {
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: var(--gray);
+}
+
+.service-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 1.5rem;
+}
+
+.stag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--purple);
+  border: 1px solid var(--purple-dim);
+  padding: 3px 8px;
+  border-radius: 2px;
+}
+
+/* WORK */
+.work {
+  padding: 4rem 3rem 8rem;
+}
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border);
+}
+
+.work-card {
+  background: var(--surface);
+  padding: 3rem;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.work-card:hover { background: var(--surface2); }
+
+.work-card-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.work-card:hover .work-card-bg { opacity: 1; }
+
+.wc1 .work-card-bg { background: radial-gradient(ellipse at top right, rgba(127,119,221,0.06), transparent 60%); }
+.wc2 .work-card-bg { background: radial-gradient(ellipse at top left, rgba(29,158,117,0.06), transparent 60%); }
+.wc3 .work-card-bg { background: radial-gradient(ellipse at bottom right, rgba(216,90,48,0.06), transparent 60%); }
+.wc4 .work-card-bg { background: radial-gradient(ellipse at bottom left, rgba(127,119,221,0.06), transparent 60%); }
+
+.work-type {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--purple);
+  margin-bottom: 0.75rem;
+}
+
+.work-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  letter-spacing: 0.05em;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+
+.work-desc {
+  font-size: 0.8rem;
+  color: var(--gray);
+  line-height: 1.6;
+}
+
+.work-arrow {
+  position: absolute;
+  top: 2rem; right: 2rem;
+  width: 36px; height: 36px;
+  border: 1px solid var(--border2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray2);
+  font-size: 1rem;
+  transition: all 0.3s;
+}
+
+.work-card:hover .work-arrow {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: var(--white);
+  transform: rotate(45deg);
+}
+
+/* CONTACT */
+.contact {
+  padding: 4rem 3rem 8rem;
+}
+
+.contact-inner {
+  border: 1px solid var(--border);
+  padding: 5rem;
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.contact-inner::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  right: -10%;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(127,119,221,0.05), transparent 70%);
+  pointer-events: none;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.contact-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  line-height: 0.9;
+  color: var(--white);
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.02em;
+}
+
+.contact-title span { color: var(--purple); }
+
+.contact-desc {
+  font-size: 0.88rem;
+  line-height: 1.8;
+  color: var(--gray);
+  margin-bottom: 2.5rem;
+}
+
+.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--purple);
+  padding: 14px 28px;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.contact-btn:hover {
+  background: var(--white);
+  transform: translateY(-2px);
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.contact-link-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+  transition: padding-left 0.2s;
+  cursor: pointer;
+}
+
+.contact-link-row:hover { padding-left: 8px; }
+
+.clink-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gray2);
+}
+
+.clink-val {
+  font-size: 0.88rem;
+  color: var(--white);
+  font-weight: 500;
+}
+
+.clink-arrow {
+  color: var(--purple);
+  font-size: 0.8rem;
+  transition: transform 0.2s;
+}
+
+.contact-link-row:hover .clink-arrow { transform: translateX(4px); }
+
+/* FOOTER */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.1em;
+  color: var(--gray2);
+}
+
+.footer-logo span { color: var(--purple); }
+
+.footer-copy {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--gray2);
+}
+
+.footer-verse {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: var(--gray2);
+  font-style: italic;
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">@<span>justbyhawi</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <span class="nav-tag">Available for projects</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+
+  <div class="chapter-tag">Chapter 01 — Visual Creative</div>
+
+  <h1 class="hero-title">
+    JUST<span class="accent">BY</span><br>
+    <span class="outline">HAWI</span>
+  </h1>
+
+  <div class="hero-sub">
+    <p class="hero-desc">
+      <strong>Video editor. Brand storyteller. Tech creative.</strong><br>
+      Crafting cinematic content — music videos, short films, brand reels, and event recaps — with intention and precision.
+    </p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Tools mastered</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Stories to tell</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-left">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">About</h2>
+      <div class="section-line"></div>
+    </div>
+    <p class="about-text">
+      I'm <strong>Hawi</strong> — a self-taught video editor and visual creative operating under <strong>@justbyhawi</strong>. Based in Nairobi, grinding with purpose across Adobe Premiere Pro, After Effects, Illustrator, DaVinci Resolve, and Virtual DJ.
+    </p>
+    <p class="about-text">
+      My work lives at the intersection of <strong>cinematic storytelling</strong> and <strong>technical precision</strong>. Whether it's a music video, brand content, or a short film — every frame is intentional.
+    </p>
+    <div class="verse-block">
+      <p class="verse-text">"For we are God's handiwork, created in Christ Jesus to do good works, which God prepared in advance for us to do."</p>
+      <p class="verse-ref">— Ephesians 2:10 NIV</p>
+    </div>
+  </div>
+  <div class="about-right">
+    <div class="skill-row">
+      <div class="skill-info">
+        <span class="skill-name">Premiere Pro</span>
+        <span class="skill-pct">90%</span>
+      </div>
+      <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-info">
+        <span class="skill-name">After Effects</span>
+        <span class="skill-pct">78%</span>
+      </div>
+      <div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-info">
+        <span class="skill-name">DaVinci Resolve</span>
+        <span class="skill-pct">75%</span>
+      </div>
+      <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-info">
+        <span class="skill-name">Illustrator</span>
+        <span class="skill-pct">70%</span>
+      </div>
+      <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-info">
+        <span class="skill-name">Virtual DJ</span>
+        <span class="skill-pct">85%</span>
+      </div>
+      <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-info">
+        <span class="skill-name">Color Grading</span>
+        <span class="skill-pct">82%</span>
+      </div>
+      <div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Services</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <h3 class="service-name">Video Editing</h3>
+      <p class="service-desc">Cinematic cuts, color grading, motion graphics. From raw footage to a story that hits — music videos, short films, recaps, and reels.</p>
+      <div class="service-tags">
+        <span class="stag">Premiere Pro</span>
+        <span class="stag">DaVinci</span>
+        <span class="stag">After Effects</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <h3 class="service-name">Brand Content</h3>
+      <p class="service-desc">Social reels, event recaps, brand videos. Content built for platforms that actually converts — clean, fast, and on-brand.</p>
+      <div class="service-tags">
+        <span class="stag">Reels</span>
+        <span class="stag">TikTok</span>
+        <span class="stag">YouTube</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <h3 class="service-name">Graphic Design</h3>
+      <p class="service-desc">Logos, posters, brand identity, thumbnails. Visual systems that make your brand recognizable before anyone reads a word.</p>
+      <div class="service-tags">
+        <span class="stag">Illustrator</span>
+        <span class="stag">Photoshop</span>
+        <span class="stag">Branding</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="work" id="work">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Work</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="work-grid">
+    <div class="work-card wc1">
+      <div class="work-card-bg"></div>
+      <div class="work-arrow">↗</div>
+      <div class="work-type">Music Video</div>
+      <h3 class="work-title">Cinematic Edit</h3>
+      <p class="work-desc">Full production edit with color grade, motion titles, and sound design. High energy, high impact.</p>
+    </div>
+    <div class="work-card wc2">
+      <div class="work-card-bg"></div>
+      <div class="work-arrow">↗</div>
+      <div class="work-type">Brand Content</div>
+      <h3 class="work-title">Social Reel</h3>
+      <p class="work-desc">Fast-cut brand reel optimized for Instagram and TikTok. Hook in 2 seconds, hold for 30.</p>
+    </div>
+    <div class="work-card wc3">
+      <div class="work-card-bg"></div>
+      <div class="work-arrow">↗</div>
+      <div class="work-type">Short Film</div>
+      <h3 class="work-title">Narrative Cut</h3>
+      <p class="work-desc">Story-driven edit with pacing, sound design, and a visual palette built around the script.</p>
+    </div>
+    <div class="work-card wc4">
+      <div class="work-card-bg"></div>
+      <div class="work-arrow">↗</div>
+      <div class="work-type">Event Recap</div>
+      <h3 class="work-title">Event Coverage</h3>
+      <p class="work-desc">Same-day or 24hr turnaround event recaps that capture the energy of the moment.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Contact</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-inner">
+    <div class="contact-grid">
+      <div>
+        <h2 class="contact-title">LET'S<br><span>BUILD</span><br>SOMETHING.</h2>
+        <p class="contact-desc">Got a project? A vision? A deadline? Hit me up and let's make it real. I'm available for editing, brand content, and creative collabs.</p>
+        <a href="mailto:hello@justbyhawi.com" class="contact-btn">Start a project ↗</a>
+      </div>
+      <div class="contact-links">
+        <div class="contact-link-row">
+          <span class="clink-label">Instagram</span>
+          <span class="clink-val">@justbyhawi</span>
+          <span class="clink-arrow">→</span>
+        </div>
+        <div class="contact-link-row">
+          <span class="clink-label">TikTok</span>
+          <span class="clink-val">@justbyhawi</span>
+          <span class="clink-arrow">→</span>
+        </div>
+        <div class="contact-link-row">
+          <span class="clink-label">YouTube</span>
+          <span class="clink-val">@justbyhawi</span>
+          <span class="clink-arrow">→</span>
+        </div>
+        <div class="contact-link-row">
+          <span class="clink-label">Email</span>
+          <span class="clink-val">hello@justbyhawi.com</span>
+          <span class="clink-arrow">→</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">@<span>justbyhawi</span></div>
+  <div class="footer-copy">© 2025 justbyhawi — All rights reserved</div>
+  <div class="footer-verse">Ephesians 2:10</div>
+</footer>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx - 4 + 'px';
+  cursor.style.top = my - 4 + 'px';
+});
+
+function animateRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx - 16 + 'px';
+  ring.style.top = ry - 16 + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+document.querySelectorAll('a, button, .work-card, .service-card, .contact-link-row').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.transform = 'scale(2.5)';
+    ring.style.transform = 'scale(1.5)';
+    ring.style.borderColor = 'rgba(127,119,221,0.8)';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.transform = 'scale(1)';
+    ring.style.transform = 'scale(1)';
+    ring.style.borderColor = 'rgba(127,119,221,0.5)';
+  });
+});
+
+// Skill bar animation on scroll
+const fills = document.querySelectorAll('.skill-fill');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('animate');
+    }
+  });
+}, { threshold: 0.3 });
+
+fills.forEach(f => observer.observe(f));
+</script>
+</body>
+</html>
